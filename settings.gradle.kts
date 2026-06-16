@@ -46,3 +46,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "PODDeliveryValidator"
 include(":app")
+include(":sdk")
