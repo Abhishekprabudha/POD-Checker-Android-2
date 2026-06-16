@@ -113,8 +113,8 @@ The app sends a JSON payload shaped like:
 ## GitHub web upload flow
 1. Create an empty GitHub repo
 2. Upload all extracted files through GitHub web
-3. Let GitHub Actions build the APK
-4. Download the artifact from the workflow run
+3. Let GitHub Actions build the APK and SDK AAR
+4. Download the `pod-validator-debug-apk` or `sdk-aar` artifact from the workflow run
 
 ## Limitation you should know
 This repo is ready for:

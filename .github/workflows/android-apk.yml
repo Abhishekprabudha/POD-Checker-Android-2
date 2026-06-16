@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android Artifacts
 
 on:
   push:
@@ -30,8 +30,22 @@ jobs:
       - name: Build debug APK
         run: gradle :app:assembleDebug
 
+      - name: Build release SDK AAR
+        run: gradle :sdk:assembleRelease
+
+      - name: Prepare SDK AAR artifact
+        run: |
+          mkdir -p build/artifacts
+          cp sdk/build/outputs/aar/sdk-release.aar build/artifacts/sdk.aar
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: pod-validator-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload SDK AAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-aar
+          path: build/artifacts/sdk.aar
